@@ -1,3 +1,5 @@
+// React is provided by the host runtime; its type package is not available in this standalone file.
+// @ts-ignore
 import React, { useState, useEffect } from 'react';
 import { 
   ArrowUpRight, 
