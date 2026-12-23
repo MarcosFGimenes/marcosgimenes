@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marcos Gimenes — Frota · Telemetria · Tecnologia</title>
+<meta name="theme-color" content="#030712">
+<meta property="og:title" content="Marcos Gimenes — Frota · Telemetria · Tecnologia">
+<meta property="og:description" content="Mecânico e gestor de frota, estudante de eletromecânica, desenvolvedor e fundador da Rastrek Céu Azul.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2338bdf8' stroke-width='7'/%3E%3Ccircle cx='50' cy='12' r='10' fill='%2367e8f9'/%3E%3C/svg%3E">
 <meta name="description" content="Marcos Gimenes: mecânico e gestor de frota, estudante de eletromecânica, desenvolvedor e fundador da Rastrek Céu Azul.">
 <style>
 :root{--bg:#030712;--bg2:#071224;--blue:#38bdf8;--blue2:#2563eb;--cyan:#67e8f9;--text:#e8f1ff;--muted:#93a7c4;--line:rgba(56,189,248,.18);--card:rgba(10,25,47,.62)}
@@ -32,8 +37,8 @@ nav a:hover{color:var(--cyan)}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
 h1{font-size:clamp(2.6rem,7.5vw,4.9rem);line-height:1.05;margin:26px 0 10px;font-weight:850}
-.grad{background:linear-gradient(92deg,#e8f1ff 10%,var(--blue) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:flow 7s ease-in-out infinite}
-@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.grad{background:linear-gradient(92deg,#e8f1ff 10%,var(--blue) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
 .role{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:660px}
 .role strong{color:var(--text)}
 .btns{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
@@ -50,9 +55,9 @@ section{padding:92px 0;position:relative}
 h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:10px 0 14px;line-height:1.15}
 .sub{color:var(--muted);max-width:700px;margin-bottom:42px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(8px);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 180px at var(--mx,50%) var(--my,0%),rgba(56,189,248,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.55);box-shadow:0 22px 48px rgba(2,12,32,.65)}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.55);box-shadow:0 22px 48px rgba(2,12,32,.65)}
 .card:hover::before{opacity:1}
 .card .ico{font-size:1.7rem;display:block;margin-bottom:14px}
 .card h3{font-size:1.12rem;margin-bottom:9px}
@@ -77,15 +82,18 @@ h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:10px 0 14px;line-height:1.15}
 .contact{text-align:center;padding:100px 0}
 .contact .sub{margin:0 auto 36px}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-align:center;font-size:.93rem;position:relative;z-index:1}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}.reveal.d3{transition-delay:.18s}
 @media(max-width:760px){nav ul{display:none}.project{grid-template-columns:1fr;padding:30px}.orbit{opacity:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+::selection{background:rgba(56,189,248,.35)}
+.card .ico svg{width:30px;height:30px;stroke:var(--cyan);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas><div class="nebula"></div>
+<canvas id="stars" aria-hidden="true"></canvas><div class="nebula"></div>
 <header><div class="wrap"><nav>
 <div class="logo">MARCOS <span>GIMENES</span></div>
 <ul><li><a href="#sobre">Sobre</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#rastrek">Rastrek</a></li><li><a href="#contato">Contato</a></li></ul>
@@ -112,10 +120,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 <h2>Quem entende de máquina<br>e de <span class="grad">tecnologia</span>.</h2>
 <p class="sub">Minha rotina é cuidar de frotas de verdade: máquinas agrícolas, empilhadeiras, caminhões e veículos leves. Planejamento de preventivas, diagnóstico de falhas, ordens de serviço e disponibilidade operacional. Ao mesmo tempo, estudo eletromecânica e desenvolvo software — porque a manutenção moderna é tanto chave inglesa quanto dado.</p></div>
 <div class="grid">
-<div class="card reveal"><span class="ico">🛰️</span><h3>Telemetria e rastreamento</h3><p>Localização em tempo real, bloqueio remoto, histórico de rotas e alertas. Tecnologia aplicada à proteção de veículos e à gestão de frotas.</p></div>
-<div class="card reveal d1"><span class="ico">🔧</span><h3>Manutenção e frota</h3><p>Preventivas programadas, corretivas com diagnóstico preciso e controle de custos. Frota disponível é frota que trabalha.</p></div>
-<div class="card reveal d2"><span class="ico">⚡</span><h3>Eletromecânica</h3><p>Elétrica industrial, comandos e automação. A ponte entre o sistema mecânico e o controle eletrônico.</p></div>
-<div class="card reveal d3"><span class="ico">💻</span><h3>Desenvolvimento</h3><p>Formação em Análise e Desenvolvimento de Sistemas, com projetos próprios voltados à operação: agendamento, gestão e controle.</p></div>
+<div class="card reveal"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 4"/></svg></span><h3>Telemetria e rastreamento</h3><p>Localização em tempo real, bloqueio remoto, histórico de rotas e alertas. Tecnologia aplicada à proteção de veículos e à gestão de frotas.</p></div>
+<div class="card reveal d1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><h3>Manutenção e frota</h3><p>Preventivas programadas, corretivas com diagnóstico preciso e controle de custos. Frota disponível é frota que trabalha.</p></div>
+<div class="card reveal d2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><h3>Eletromecânica</h3><p>Elétrica industrial, comandos e automação. A ponte entre o sistema mecânico e o controle eletrônico.</p></div>
+<div class="card reveal d3"><span class="ico"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>Desenvolvimento</h3><p>Formação em Análise e Desenvolvimento de Sistemas, com projetos próprios voltados à operação: agendamento, gestão e controle.</p></div>
 </div></div></section>
 
 <section id="expertise"><div class="wrap">
@@ -175,14 +183,18 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 document.getElementById('ano').textContent=new Date().getFullYear();
 // starfield
 const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,stars=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);
  stars=Array.from({length:Math.min(220,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,s:Math.random()*.25+.05,p:Math.random()*6.28}));}
-resize();addEventListener('resize',resize);
-(function draw(t){x.clearRect(0,0,W,H);
+let rt;resize();addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(resize,180)});
+let running=!RM;
+document.addEventListener('visibilitychange',()=>{running=!document.hidden&&!RM;if(running)requestAnimationFrame(draw)});
+function draw(t){if(!running)return;x.clearRect(0,0,W,H);
  for(const s of stars){s.y-=s.s;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}
   const tw=.55+.45*Math.sin(t/700+s.p);
   x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fillStyle=`rgba(170,220,255,${.75*tw})`;x.fill();}
- requestAnimationFrame(draw);})(0);
+ requestAnimationFrame(draw);}
+if(RM){x.clearRect(0,0,W,H);for(const s of stars){x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fillStyle='rgba(170,220,255,.7)';x.fill();}}else requestAnimationFrame(draw);
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
