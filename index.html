@@ -3,115 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marcos Gimenes — Gestão de Frota, Telemetria e Rastrek Céu Azul</title>
-<meta name="description" content="Marcos Gimenes: mecânico e gestor de frota, estudante de eletromecânica e fundador da Rastrek Céu Azul, rastreamento veicular com bloqueio remoto em Céu Azul/PR.">
+<title>Marcos Gimenes — Frota · Telemetria · Tecnologia</title>
+<meta name="description" content="Marcos Gimenes: mecânico e gestor de frota, estudante de eletromecânica, desenvolvedor e fundador da Rastrek Céu Azul.">
 <style>
-:root{--bg:#0b0b0d;--card:#15151a;--yellow:#ffc400;--text:#f5f5f2;--muted:#b8b8b0;--line:#26262e}
+:root{--bg:#030712;--bg2:#071224;--blue:#38bdf8;--blue2:#2563eb;--cyan:#67e8f9;--text:#e8f1ff;--muted:#93a7c4;--line:rgba(56,189,248,.18);--card:rgba(10,25,47,.62)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-a{color:var(--yellow);text-decoration:none}
-.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(900px 520px at 85% -10%,rgba(37,99,235,.35),transparent 60%),
+ radial-gradient(700px 480px at -10% 35%,rgba(56,189,248,.16),transparent 60%),
+ radial-gradient(800px 600px at 60% 115%,rgba(14,116,233,.20),transparent 60%);
+ animation:nebula 18s ease-in-out infinite alternate}
+@keyframes nebula{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;background:rgba(3,7,18,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-weight:800;letter-spacing:.5px}.logo span{color:var(--yellow)}
-nav ul{display:flex;gap:22px;list-style:none}nav ul a{color:var(--text);font-size:.95rem}
-.hero{padding:90px 0 70px;background:radial-gradient(700px 380px at 85% -10%,rgba(255,196,0,.18),transparent 60%)}
-.tag{display:inline-block;border:1px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:4px 14px;font-size:.85rem;margin-bottom:20px}
-h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.12}
-h1 .y{color:var(--yellow)}
-.hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin:22px 0 32px}
-.btn{display:inline-block;background:var(--yellow);color:#111;font-weight:700;padding:14px 28px;border-radius:12px;margin-right:12px}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:1.9rem;margin-bottom:8px}h2 .y{color:var(--yellow)}
-.sub{color:var(--muted);margin-bottom:34px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-.card h3{margin-bottom:10px;font-size:1.1rem}.card p{color:var(--muted);font-size:.98rem}
-.price{font-size:2rem;font-weight:800;color:var(--yellow)}
-.card ul{list-style:none;color:var(--muted);font-size:.95rem;margin-top:12px}
-.card ul li{padding:5px 0}.card ul li::before{content:"✓ ";color:var(--yellow);font-weight:700}
-.featured{border-color:var(--yellow)}
-.timeline{display:grid;gap:18px}
-.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-.job h3{font-size:1.15rem}.job .where{color:var(--yellow);font-size:.92rem;margin-bottom:8px}
-.job p{color:var(--muted)}
-footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.95rem}
-@media(max-width:640px){nav ul{display:none}}
+.logo{font-weight:800;letter-spacing:2px;font-size:.95rem}.logo span{color:var(--blue)}
+nav ul{display:flex;gap:24px;list-style:none}nav a{color:var(--muted);text-decoration:none;font-size:.94rem;transition:color .25s}
+nav a:hover{color:var(--cyan)}
+.hero{min-height:92vh;display:flex;align-items:center;padding:80px 0;position:relative}
+.orbit{position:absolute;right:-140px;top:50%;width:560px;height:560px;margin-top:-280px;border:1px solid var(--line);border-radius:50%;animation:spin 46s linear infinite;pointer-events:none}
+.orbit::before{content:"";position:absolute;inset:70px;border:1px dashed rgba(56,189,248,.25);border-radius:50%}
+.orbit::after{content:"";position:absolute;top:24px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--blue),0 0 46px var(--blue2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);color:var(--cyan);border-radius:999px;padding:6px 16px;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(56,189,248,.06)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+h1{font-size:clamp(2.6rem,7.5vw,4.9rem);line-height:1.05;margin:26px 0 10px;font-weight:850}
+.grad{background:linear-gradient(92deg,#e8f1ff 10%,var(--blue) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:flow 7s ease-in-out infinite}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.role{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:660px}
+.role strong{color:var(--text)}
+.btns{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn.primary{background:linear-gradient(92deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 0 0 rgba(56,189,248,0)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(37,99,235,.45)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(56,189,248,.04)}
+.btn.ghost:hover{transform:translateY(-3px);border-color:var(--blue)}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:58px}
+.stat b{display:block;font-size:1.7rem;color:var(--cyan)}
+.stat span{color:var(--muted);font-size:.88rem;letter-spacing:.6px;text-transform:uppercase}
+section{padding:92px 0;position:relative}
+.kicker{color:var(--blue);letter-spacing:3px;text-transform:uppercase;font-size:.8rem;font-weight:700}
+h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:10px 0 14px;line-height:1.15}
+.sub{color:var(--muted);max-width:700px;margin-bottom:42px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(8px);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 180px at var(--mx,50%) var(--my,0%),rgba(56,189,248,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.55);box-shadow:0 22px 48px rgba(2,12,32,.65)}
+.card:hover::before{opacity:1}
+.card .ico{font-size:1.7rem;display:block;margin-bottom:14px}
+.card h3{font-size:1.12rem;margin-bottom:9px}
+.card p{color:var(--muted);font-size:.97rem}
+.skills{display:flex;flex-wrap:wrap;gap:11px}
+.chip{border:1px solid var(--line);background:rgba(56,189,248,.05);color:var(--text);padding:9px 18px;border-radius:999px;font-size:.93rem;transition:.3s}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,99,235,.35)}
+.timeline{position:relative;margin-left:10px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),transparent)}
+.job{position:relative;padding:0 0 38px}
+.job::before{content:"";position:absolute;left:-36px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 14px rgba(56,189,248,.8)}
+.job h3{font-size:1.22rem}
+.job .where{color:var(--cyan);font-size:.92rem;letter-spacing:.6px;margin:3px 0 9px}
+.job p{color:var(--muted);max-width:720px}
+.project{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(10,25,47,.65));border:1px solid var(--line);border-radius:26px;padding:42px;overflow:hidden;position:relative}
+.project p{color:var(--muted);margin:12px 0 24px}
+.radar{aspect-ratio:1;border-radius:50%;border:1px solid rgba(56,189,248,.4);position:relative;margin:auto;width:min(320px,80%);background:radial-gradient(circle,rgba(56,189,248,.10),transparent 65%)}
+.radar::before,.radar::after{content:"";position:absolute;border:1px solid rgba(56,189,248,.28);border-radius:50%}
+.radar::before{inset:22%}.radar::after{inset:40%}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(103,232,249,.55),transparent 22%);animation:spin 4.5s linear infinite}
+.blip{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--blue);animation:pulse 2.6s ease-in-out infinite}
+.contact{text-align:center;padding:100px 0}
+.contact .sub{margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-align:center;font-size:.93rem;position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+@media(max-width:760px){nav ul{display:none}.project{grid-template-columns:1fr;padding:30px}.orbit{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas><div class="nebula"></div>
 <header><div class="wrap"><nav>
 <div class="logo">MARCOS <span>GIMENES</span></div>
-<ul><li><a href="#sobre">Sobre</a></li><li><a href="#rastrek">Rastrek</a></li><li><a href="#planos">Planos</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#contato">Contato</a></li></ul>
+<ul><li><a href="#sobre">Sobre</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#rastrek">Rastrek</a></li><li><a href="#contato">Contato</a></li></ul>
 </nav></div></header>
 
-<div class="hero"><div class="wrap">
-<span class="tag">Céu Azul · Paraná</span>
-<h1>Gestão de frota, telemetria e <span class="y">rastreamento veicular</span> sem complicação.</h1>
-<p>Sou o Marcos Gimenes — mecânico e gestor de frota, estudante de eletromecânica e fundador da <strong>Rastrek Céu Azul</strong>. Ajudo você a saber onde seu veículo está, proteger seu patrimônio e cuidar da sua frota com tecnologia e atendimento direto, com horário marcado.</p>
-<a class="btn" href="https://wa.me/5545920011345" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-<a class="btn ghost" href="#rastrek">Conhecer a Rastrek</a>
+<div class="hero"><div class="orbit"></div><div class="wrap">
+<span class="tag"><i></i> Céu Azul · Paraná · Brasil</span>
+<h1>Marcos<br><span class="grad">Gimenes</span></h1>
+<p class="role"><strong>Mecânico e gestor de frota.</strong> Estudante de eletromecânica, desenvolvedor e fundador da Rastrek Céu Azul. Trabalho na interseção entre máquinas, veículos e tecnologia — onde a oficina encontra o software.</p>
+<div class="btns">
+<a class="btn primary" href="#trajetoria">Minha trajetória</a>
+<a class="btn ghost" href="https://github.com/MarcosFGimenes" target="_blank" rel="noopener">GitHub</a>
+</div>
+<div class="stats">
+<div class="stat"><b>Frota</b><span>Gestão e manutenção</span></div>
+<div class="stat"><b>Telemetria</b><span>Rastreamento veicular</span></div>
+<div class="stat"><b>Eletromecânica</b><span>Senai</span></div>
+<div class="stat"><b>Software</b><span>TADS · Backend</span></div>
+</div>
 </div></div>
 
 <section id="sobre"><div class="wrap">
-<h2>Sobre <span class="y">mim</span></h2>
-<p class="sub">Trabalho todos os dias com máquinas, veículos e frotas de verdade. É dessa vivência que nasceu a Rastrek: tecnologia de rastreamento pensada por quem entende de veículo, não só de aplicativo.</p>
+<div class="reveal"><div class="kicker">Sobre</div>
+<h2>Quem entende de máquina<br>e de <span class="grad">tecnologia</span>.</h2>
+<p class="sub">Minha rotina é cuidar de frotas de verdade: máquinas agrícolas, empilhadeiras, caminhões e veículos leves. Planejamento de preventivas, diagnóstico de falhas, ordens de serviço e disponibilidade operacional. Ao mesmo tempo, estudo eletromecânica e desenvolvo software — porque a manutenção moderna é tanto chave inglesa quanto dado.</p></div>
 <div class="grid">
-<div class="card"><h3>🔧 Mecânica e frota</h3><p>Mecânico e gestor de frota em cooperativa agroindustrial, cuidando de manutenção preventiva, corretiva e da disponibilidade de máquinas e veículos.</p></div>
-<div class="card"><h3>⚡ Eletromecânica</h3><p>Estudante de eletromecânica no Senai, unindo a prática da oficina com elétrica, automação e eletrônica embarcada.</p></div>
-<div class="card"><h3>📍 Telemetria</h3><p>Rastreamento veicular com bloqueio remoto, histórico de rotas e alertas — para carro, moto, caminhão e frota pequena.</p></div>
-<div class="card"><h3>💻 Tecnologia</h3><p>Formação em Análise e Desenvolvimento de Sistemas (TADS) e projetos próprios de software voltados à operação e à gestão.</p></div>
+<div class="card reveal"><span class="ico">🛰️</span><h3>Telemetria e rastreamento</h3><p>Localização em tempo real, bloqueio remoto, histórico de rotas e alertas. Tecnologia aplicada à proteção de veículos e à gestão de frotas.</p></div>
+<div class="card reveal d1"><span class="ico">🔧</span><h3>Manutenção e frota</h3><p>Preventivas programadas, corretivas com diagnóstico preciso e controle de custos. Frota disponível é frota que trabalha.</p></div>
+<div class="card reveal d2"><span class="ico">⚡</span><h3>Eletromecânica</h3><p>Elétrica industrial, comandos e automação. A ponte entre o sistema mecânico e o controle eletrônico.</p></div>
+<div class="card reveal d3"><span class="ico">💻</span><h3>Desenvolvimento</h3><p>Formação em Análise e Desenvolvimento de Sistemas, com projetos próprios voltados à operação: agendamento, gestão e controle.</p></div>
+</div></div></section>
+
+<section id="expertise"><div class="wrap">
+<div class="reveal"><div class="kicker">Expertise</div>
+<h2>Áreas de atuação</h2>
+<p class="sub">Um conjunto raro: prática de oficina, visão de gestor e repertório técnico em elétrica e software.</p></div>
+<div class="skills reveal">
+<span class="chip">Gestão de frota</span><span class="chip">Manutenção preventiva</span><span class="chip">Diagnóstico mecânico</span>
+<span class="chip">Rastreamento veicular</span><span class="chip">Telemetria</span><span class="chip">Bloqueio remoto</span>
+<span class="chip">Eletromecânica</span><span class="chip">Comandos elétricos</span><span class="chip">Automação</span>
+<span class="chip">Ordens de serviço</span><span class="chip">Planejamento de manutenção</span><span class="chip">Desenvolvimento backend</span>
+<span class="chip">TypeScript</span><span class="chip">Java</span><span class="chip">Dart / Flutter</span>
+</div></div></section>
+
+<section id="trajetoria"><div class="wrap">
+<div class="reveal"><div class="kicker">Trajetória</div>
+<h2>Da oficina ao orbital</h2>
+<p class="sub">Cada etapa soma uma camada: operação, gestão, elétrica e código.</p></div>
+<div class="timeline">
+<div class="job reveal"><h3>Fundador — Rastrek Céu Azul</h3><div class="where">RASTREAMENTO VEICULAR · CÉU AZUL/PR</div>
+<p>Empresa própria de rastreamento veicular com bloqueio remoto. Instalação, configuração e suporte realizados diretamente por mim, com atendimento próximo e conhecimento técnico do veículo — não só do aplicativo.</p></div>
+<div class="job reveal"><h3>Mecânico e gestor de frota — Cooperativa agroindustrial</h3><div class="where">MANUTENÇÃO · GESTÃO OPERACIONAL</div>
+<p>Responsável pela manutenção e disponibilidade de máquinas e veículos da unidade: preventivas por horímetro, corretivas, inspeções, controle de ordens de serviço e interface com fornecedores e prestadores.</p></div>
+<div class="job reveal"><h3>Eletromecânica — Senai</h3><div class="where">FORMAÇÃO TÉCNICA EM ANDAMENTO</div>
+<p>Elétrica industrial, máquinas elétricas, comandos e automação aplicados à manutenção moderna.</p></div>
+<div class="job reveal"><h3>Análise e Desenvolvimento de Sistemas</h3><div class="where">FORMAÇÃO EM TECNOLOGIA</div>
+<p>Desenvolvimento de software com foco em backend e sistemas de gestão. Projetos públicos no <a href="https://github.com/MarcosFGimenes" target="_blank" rel="noopener" style="color:var(--cyan)">GitHub</a>.</p></div>
 </div></div></section>
 
 <section id="rastrek"><div class="wrap">
-<h2>Rastrek <span class="y">Céu Azul</span></h2>
-<p class="sub">Rastreamento veicular com bloqueio remoto a partir de <strong>R$ 1,80 por dia</strong>. Atendimento direto comigo, instalação com horário marcado e suporte de quem conhece o seu veículo.</p>
-<div class="grid">
-<div class="card"><h3>📍 Localização em tempo real</h3><p>Veja onde seu veículo está pelo aplicativo, a qualquer hora, de qualquer lugar.</p></div>
-<div class="card"><h3>🔒 Bloqueio remoto</h3><p>Em caso de furto ou roubo, bloqueie o veículo remotamente e aumente muito a chance de recuperação.</p></div>
-<div class="card"><h3>🛣️ Histórico e alertas</h3><p>Rotas percorridas, paradas e alertas de ignição e movimentação direto no seu celular.</p></div>
-<div class="card"><h3>🚚 Para frotas pequenas</h3><p>Controle de uso, redução de desvios e mais segurança para os veículos da sua empresa.</p></div>
-</div></div></section>
-
-<section id="planos"><div class="wrap">
-<h2>Planos</h2>
-<p class="sub">Você paga só a primeira mensalidade e já sai rastreado. Fidelidade de 12 meses.</p>
-<div class="grid">
-<div class="card"><h3>Essencial</h3><div class="price">R$ 54,90<span style="font-size:1rem;color:var(--muted)">/mês</span></div>
-<ul><li>Rastreamento em tempo real</li><li>Histórico de rotas</li><li>Alertas no aplicativo</li></ul></div>
-<div class="card featured"><h3>Total</h3><div class="price">R$ 69,90<span style="font-size:1rem;color:var(--muted)">/mês</span></div>
-<ul><li>Tudo do Essencial</li><li>Bloqueio remoto</li><li>Suporte prioritário</li></ul></div>
-<div class="card"><h3>Frotas</h3><div class="price">Sob consulta</div>
-<ul><li>Condições para vários veículos</li><li>Relatórios de uso</li><li>Atendimento dedicado</li></ul></div>
+<div class="project reveal">
+<div>
+<div class="kicker">Projeto</div>
+<h2>Rastrek Céu Azul</h2>
+<p>Rastreamento veicular com bloqueio remoto, histórico de rotas e alertas em tempo real — para veículos particulares e pequenas frotas da região de Céu Azul/PR. Um serviço construído sobre experiência real de frota: quem instala, configura e dá suporte entende o veículo por inteiro.</p>
+<a class="btn ghost" href="https://instagram.com/rastrekceuazul" target="_blank" rel="noopener">@rastrekceuazul</a>
 </div>
-<p class="sub" style="margin-top:24px">Compare: um guincho, uma pane seca ou um borracheiro custam mais que meses de rastreamento — e o seu carro vale muito mais que R$ 69,90 por mês.</p>
-</div></section>
-
-<section id="trajetoria"><div class="wrap">
-<h2>Trajetória</h2>
-<p class="sub">Da oficina ao software: uma carreira construída entre máquinas, veículos e tecnologia.</p>
-<div class="timeline">
-<div class="job"><h3>Fundador — Rastrek Céu Azul</h3><div class="where">Rastreamento veicular · Céu Azul/PR</div>
-<p>Empresa própria de rastreamento veicular com bloqueio remoto, atendendo clientes particulares e pequenas frotas da região, com instalação e suporte diretos.</p></div>
-<div class="job"><h3>Mecânico e gestor de frota — Cooperativa agroindustrial</h3><div class="where">Manutenção e gestão de frota</div>
-<p>Manutenção preventiva e corretiva de máquinas agrícolas, empilhadeiras, caminhões e veículos leves, planejamento de revisões e controle de ordens de serviço.</p></div>
-<div class="job"><h3>Estudante de eletromecânica — Senai</h3><div class="where">Formação técnica</div>
-<p>Elétrica industrial, comandos, automação e manutenção eletromecânica aplicados ao dia a dia da frota.</p></div>
-<div class="job"><h3>Análise e Desenvolvimento de Sistemas (TADS)</h3><div class="where">Formação em tecnologia</div>
-<p>Desenvolvimento de software e projetos próprios, incluindo sistemas de agendamento, gestão e controle operacional. Veja no <a href="https://github.com/MarcosFGimenes" target="_blank" rel="noopener">GitHub</a>.</p></div>
+<div class="radar"><div class="sweep"></div>
+<span class="blip" style="top:26%;left:64%"></span>
+<span class="blip" style="top:58%;left:34%;animation-delay:.8s"></span>
+<span class="blip" style="top:72%;left:70%;animation-delay:1.6s"></span>
+</div>
 </div></div></section>
 
-<section id="contato"><div class="wrap">
-<h2>Contato</h2>
-<p class="sub">Quer rastrear seu veículo ou falar sobre frota? Me chama — respondo pessoalmente.</p>
-<div class="grid">
-<div class="card"><h3>WhatsApp</h3><p><a href="https://wa.me/5545920011345" target="_blank" rel="noopener">(45) 92001-1345</a></p></div>
-<div class="card"><h3>Instagram</h3><p><a href="https://instagram.com/rastrekceuazul" target="_blank" rel="noopener">@rastrekceuazul</a><br><a href="https://instagram.com/omarcosgimenes" target="_blank" rel="noopener">@omarcosgimenes</a></p></div>
-<div class="card"><h3>GitHub</h3><p><a href="https://github.com/MarcosFGimenes" target="_blank" rel="noopener">github.com/MarcosFGimenes</a></p></div>
-</div></div></section>
+<section id="contato" class="contact"><div class="wrap">
+<div class="reveal"><div class="kicker">Contato</div>
+<h2>Vamos conversar?</h2>
+<p class="sub">Frota, telemetria, manutenção ou tecnologia — respondo pessoalmente.</p>
+<div class="btns" style="justify-content:center">
+<a class="btn primary" href="https://wa.me/5545920011345" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn ghost" href="https://instagram.com/omarcosgimenes" target="_blank" rel="noopener">Instagram</a>
+<a class="btn ghost" href="https://github.com/MarcosFGimenes" target="_blank" rel="noopener">GitHub</a>
+</div></div></div></section>
 
-<footer><div class="wrap">© <span id="ano"></span> Marcos Gimenes · Rastrek Céu Azul · Céu Azul/PR</div></footer>
-<script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+<footer><div class="wrap">© <span id="ano"></span> Marcos Gimenes · Céu Azul/PR · Feito com tecnologia e graxa nas mãos.</div></footer>
+<script>
+document.getElementById('ano').textContent=new Date().getFullYear();
+// starfield
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,stars=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+ stars=Array.from({length:Math.min(220,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,s:Math.random()*.25+.05,p:Math.random()*6.28}));}
+resize();addEventListener('resize',resize);
+(function draw(t){x.clearRect(0,0,W,H);
+ for(const s of stars){s.y-=s.s;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}
+  const tw=.55+.45*Math.sin(t/700+s.p);
+  x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fillStyle=`rgba(170,220,255,${.75*tw})`;x.fill();}
+ requestAnimationFrame(draw);})(0);
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// card glow follows mouse
+document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointermove',e=>{
+ const r=card.getBoundingClientRect();
+ card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+ card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+</script>
 </body>
 </html>
