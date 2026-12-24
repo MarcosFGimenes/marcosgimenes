@@ -90,6 +90,20 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 ::selection{background:rgba(56,189,248,.35)}
 .card .ico svg{width:30px;height:30px;stroke:var(--cyan);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* mascote */
+#mascot{position:fixed;bottom:14px;left:0;z-index:60;width:118px;cursor:pointer;transition:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+#mascot .car{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+#mascot.flip svg{transform:scaleX(-1)}
+#bubble{position:fixed;bottom:104px;z-index:61;max-width:290px;background:rgba(7,18,36,.96);border:1px solid rgba(56,189,248,.55);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(10px) scale(.96);transition:.35s cubic-bezier(.16,1,.3,1)}
+#bubble.open{opacity:1;pointer-events:auto;transform:none}
+#bubble p{font-size:.95rem;margin-bottom:12px}
+#bubble .opts{display:flex;flex-wrap:wrap;gap:8px}
+#bubble button{background:rgba(56,189,248,.12);color:var(--cyan);border:1px solid rgba(56,189,248,.45);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.87rem;transition:.25s}
+#bubble button:hover{background:var(--blue2);color:#fff}
+#bubble .close{position:absolute;top:6px;right:10px;background:none;border:none;color:var(--muted);font-size:1rem;padding:4px}
+@media(prefers-reduced-motion:reduce){#mascot .car{animation:none}}
 </style>
 </head>
 <body>
@@ -177,6 +191,19 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 </div></div></div></section>
 
 <footer><div class="wrap">© <span id="ano"></span> Marcos Gimenes · Céu Azul/PR · Feito com tecnologia e graxa nas mãos.</div></footer>
+<div id="mascot" role="button" aria-label="Mascote do site — clique para conversar" tabindex="0"><div class="car">
+<svg viewBox="0 0 220 96" width="118" aria-hidden="true">
+<path d="M18 66 Q14 50 34 46 L62 42 Q78 20 108 18 L138 18 Q162 20 176 40 L198 46 Q212 50 210 64 L208 72 L186 72 A20 20 0 0 0 146 72 L82 72 A20 20 0 0 0 42 72 L20 72 Z" fill="#d92323"/>
+<path d="M70 40 Q84 24 106 23 L132 23 Q150 24 162 40 Z" fill="#bfe9ff"/>
+<circle cx="96" cy="32" r="5" fill="#123"/><circle cx="122" cy="32" r="5" fill="#123"/>
+<path d="M96 44 Q110 52 126 44" stroke="#7a0d0d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M30 56 L58 52 L46 62 L66 58 L40 68 Z" fill="#ffd23f"/>
+<rect x="188" y="50" width="18" height="8" rx="4" fill="#fff3b0"/>
+<circle cx="62" cy="72" r="17" fill="#151515"/><circle cx="62" cy="72" r="8" fill="#cfd8e3"/>
+<circle cx="166" cy="72" r="17" fill="#151515"/><circle cx="166" cy="72" r="8" fill="#cfd8e3"/>
+<text x="104" y="66" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">95</text>
+</svg></div></div>
+<div id="bubble" role="dialog" aria-label="Conversa com o mascote"><button class="close" aria-label="Fechar">✕</button><p id="bubbleText"></p><div class="opts" id="bubbleOpts"></div></div>
 <script>
 document.getElementById('ano').textContent=new Date().getFullYear();
 // starfield
@@ -203,6 +230,47 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
  card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>a.style.color=a.getAttribute('href')==='#'+e.target.id?'var(--cyan)':'')}}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[id]').forEach(sec=>navIO.observe(sec));
+
+// mascote interativo
+(function(){
+ const m=document.getElementById('mascot'),b=document.getElementById('bubble'),
+       bt=document.getElementById('bubbleText'),bo=document.getElementById('bubbleOpts');
+ let x=-140,dir=1,paused=false,speed=1.15;
+ const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function tick(){
+   if(!paused&&!RM2){x+=dir*speed;
+     if(x>innerWidth-120){dir=-1;m.classList.add('flip')}
+     if(x<0){dir=1;m.classList.remove('flip')}
+     m.style.transform=`translateX(${x}px)`;
+     if(b.classList.contains('open'))position();
+   }
+   requestAnimationFrame(tick);
+ }
+ function position(){const r=m.getBoundingClientRect();
+   b.style.left=Math.min(Math.max(12,r.left-70),innerWidth-310)+'px';}
+ function say(text,opts){bt.textContent=text;bo.innerHTML='';
+   opts.forEach(([label,fn])=>{const btn=document.createElement('button');btn.textContent=label;
+     btn.onclick=()=>fn();bo.appendChild(btn);});
+   b.classList.add('open');position();}
+ function go(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'});}
+ function menu(){say('Opa! Eu sou o Relâmpago, mascote daqui. O que você quer conhecer?',[
+   ['Quem é o Marcos?',()=>{go('#sobre');say('Mecânico, gestor de frota e estudante de eletromecânica. Tá tudo ali em cima!', [['E a Rastrek?',rastrek],['Voltar',menu]])}],
+   ['O que é a Rastrek?',rastrek],
+   ['Falar com o Marcos',()=>{say('Boa! Ele responde pessoalmente no WhatsApp.',[['Abrir WhatsApp',()=>open('https://wa.me/5545920011345','_blank')],['Voltar',menu]])}],
+   ['Só passeando',()=>{say('Então aproveita a viagem! Se precisar, é só clicar em mim. 🏁',[['Valeu!',close]])}]
+ ]);}
+ function rastrek(){go('#rastrek');say('É a empresa de rastreamento do Marcos: localização em tempo real e bloqueio remoto, aqui em Céu Azul/PR.',[
+   ['Quero saber mais',()=>open('https://instagram.com/rastrekceuazul','_blank')],['Voltar',menu]]);}
+ function close(){b.classList.remove('open');paused=false;}
+ function toggle(){if(b.classList.contains('open')){close()}else{paused=true;menu();}}
+ m.addEventListener('click',toggle);
+ m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+ b.querySelector('.close').onclick=close;
+ if(RM2){x=24;m.style.transform='translateX(24px)';}
+ tick();
+ setTimeout(()=>{if(!b.classList.contains('open')){paused=true;
+   say('Ei! Clica em mim que eu te mostro o site. 🏎️',[['Bora!',menu],['Agora não',close]]);}},6000);
+})();
 </script>
 </body>
 </html>
