@@ -104,6 +104,27 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 #bubble button:hover{background:var(--blue2);color:#fff}
 #bubble .close{position:absolute;top:6px;right:10px;background:none;border:none;color:var(--muted);font-size:1rem;padding:4px}
 @media(prefers-reduced-motion:reduce){#mascot .car{animation:none}}
+
+#mascot .wheel{animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#mascot.flip .wheel{animation-direction:reverse}
+#mascot .eyes{animation:blink 3.4s infinite;transform-origin:109px 32px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+#mascot.talking .mouth{animation:talk .22s ease-in-out infinite alternate;transform-origin:111px 47px}
+@keyframes talk{from{transform:scaleY(.6)}to{transform:scaleY(1.5)}}
+#mascot .puffs circle{animation:puff 1s ease-out infinite}
+#mascot .puffs circle:nth-child(2){animation-delay:.33s}
+#mascot .puffs circle:nth-child(3){animation-delay:.66s}
+@keyframes puff{0%{transform:translate(0,0) scale(.6);opacity:.8}100%{transform:translate(-16px,-10px) scale(1.6);opacity:0}}
+#mascot .lines path{animation:dash .5s linear infinite}
+#mascot .lines path:nth-child(2){animation-delay:.16s}
+#mascot .lines path:nth-child(3){animation-delay:.32s}
+@keyframes dash{0%{transform:translateX(6px);opacity:0}40%{opacity:.8}100%{transform:translateX(-14px);opacity:0}}
+#mascot.stopped .wheel,#mascot.stopped .lines path{animation-play-state:paused}
+#mascot.stopped .lines{opacity:0}
+#mascot.jump .car{animation:jump .55s cubic-bezier(.28,.84,.42,1)}
+@keyframes jump{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-34px) rotate(-4deg) scale(.96,1.05)}55%{transform:translateY(0) scale(1.08,.88)}75%{transform:translateY(-10px) scale(1,1)}100%{transform:translateY(0)}}
+#mascot{width:132px}
 </style>
 </head>
 <body>
@@ -192,16 +213,18 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);text-a
 
 <footer><div class="wrap">© <span id="ano"></span> Marcos Gimenes · Céu Azul/PR · Feito com tecnologia e graxa nas mãos.</div></footer>
 <div id="mascot" role="button" aria-label="Mascote do site — clique para conversar" tabindex="0"><div class="car">
-<svg viewBox="0 0 220 96" width="118" aria-hidden="true">
+<svg viewBox="0 0 240 96" width="118" aria-hidden="true">
 <path d="M18 66 Q14 50 34 46 L62 42 Q78 20 108 18 L138 18 Q162 20 176 40 L198 46 Q212 50 210 64 L208 72 L186 72 A20 20 0 0 0 146 72 L82 72 A20 20 0 0 0 42 72 L20 72 Z" fill="#d92323"/>
 <path d="M70 40 Q84 24 106 23 L132 23 Q150 24 162 40 Z" fill="#bfe9ff"/>
-<circle cx="96" cy="32" r="5" fill="#123"/><circle cx="122" cy="32" r="5" fill="#123"/>
-<path d="M96 44 Q110 52 126 44" stroke="#7a0d0d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g class="eyes"><circle cx="96" cy="32" r="5.5" fill="#123"/><circle cx="122" cy="32" r="5.5" fill="#123"/><circle cx="98" cy="30" r="1.8" fill="#fff"/><circle cx="124" cy="30" r="1.8" fill="#fff"/></g>
+<path class="mouth" d="M96 44 Q110 52 126 44" stroke="#7a0d0d" stroke-width="4" fill="none" stroke-linecap="round"/>
 <path d="M30 56 L58 52 L46 62 L66 58 L40 68 Z" fill="#ffd23f"/>
 <rect x="188" y="50" width="18" height="8" rx="4" fill="#fff3b0"/>
-<circle cx="62" cy="72" r="17" fill="#151515"/><circle cx="62" cy="72" r="8" fill="#cfd8e3"/>
-<circle cx="166" cy="72" r="17" fill="#151515"/><circle cx="166" cy="72" r="8" fill="#cfd8e3"/>
+<g class="wheel" style="transform-origin:62px 72px"><circle cx="62" cy="72" r="17" fill="#151515"/><circle cx="62" cy="72" r="9" fill="#cfd8e3"/><path d="M62 63v18M53 72h18" stroke="#5b6b7d" stroke-width="3"/></g>
+<g class="wheel" style="transform-origin:166px 72px"><circle cx="166" cy="72" r="17" fill="#151515"/><circle cx="166" cy="72" r="9" fill="#cfd8e3"/><path d="M166 63v18M157 72h18" stroke="#5b6b7d" stroke-width="3"/></g>
 <text x="104" y="66" font-size="17" font-weight="800" fill="#fff" font-family="system-ui">95</text>
+<g class="puffs"><circle cx="8" cy="70" r="5" fill="#cfe8ff" opacity=".8"/><circle cx="2" cy="64" r="4" fill="#cfe8ff" opacity=".6"/><circle cx="12" cy="60" r="3" fill="#cfe8ff" opacity=".5"/></g>
+<g class="lines" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M2 40h26"/><path d="M-4 52h30"/><path d="M4 30h20"/></g>
 </svg></div></div>
 <div id="bubble" role="dialog" aria-label="Conversa com o mascote"><button class="close" aria-label="Fechar">✕</button><p id="bubbleText"></p><div class="opts" id="bubbleOpts"></div></div>
 <script>
@@ -235,10 +258,10 @@ document.querySelectorAll('section[id]').forEach(sec=>navIO.observe(sec));
 (function(){
  const m=document.getElementById('mascot'),b=document.getElementById('bubble'),
        bt=document.getElementById('bubbleText'),bo=document.getElementById('bubbleOpts');
- let x=-140,dir=1,paused=false,speed=1.15;
+ let x=-140,dir=1,paused=false,speed=1.6,t=0;
  const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function tick(){
-   if(!paused&&!RM2){x+=dir*speed;
+   if(!paused&&!RM2){t+=.016;speed=1.5+Math.sin(t*.7)*.9;x+=dir*speed;
      if(x>innerWidth-120){dir=-1;m.classList.add('flip')}
      if(x<0){dir=1;m.classList.remove('flip')}
      m.style.transform=`translateX(${x}px)`;
@@ -248,7 +271,7 @@ document.querySelectorAll('section[id]').forEach(sec=>navIO.observe(sec));
  }
  function position(){const r=m.getBoundingClientRect();
    b.style.left=Math.min(Math.max(12,r.left-70),innerWidth-310)+'px';}
- function say(text,opts){bt.textContent=text;bo.innerHTML='';
+ function say(text,opts){m.classList.add('talking','stopped');setTimeout(()=>m.classList.remove('talking'),Math.min(2600,text.length*45));bt.textContent=text;bo.innerHTML='';
    opts.forEach(([label,fn])=>{const btn=document.createElement('button');btn.textContent=label;
      btn.onclick=()=>fn();bo.appendChild(btn);});
    b.classList.add('open');position();}
@@ -261,9 +284,9 @@ document.querySelectorAll('section[id]').forEach(sec=>navIO.observe(sec));
  ]);}
  function rastrek(){go('#rastrek');say('É a empresa de rastreamento do Marcos: localização em tempo real e bloqueio remoto, aqui em Céu Azul/PR.',[
    ['Quero saber mais',()=>open('https://instagram.com/rastrekceuazul','_blank')],['Voltar',menu]]);}
- function close(){b.classList.remove('open');paused=false;}
+ function close(){b.classList.remove('open');paused=false;m.classList.remove('stopped','talking');}
  function toggle(){if(b.classList.contains('open')){close()}else{paused=true;menu();}}
- m.addEventListener('click',toggle);
+ m.addEventListener('click',()=>{m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');toggle();});
  m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
  b.querySelector('.close').onclick=close;
  if(RM2){x=24;m.style.transform='translateX(24px)';}
